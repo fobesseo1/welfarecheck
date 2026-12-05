@@ -1,5 +1,10 @@
 # PROGRESS — 작업 재개용 진행 기록
 
+## 2026-12-05 기관 자료 매일 갱신 꺼 둠
+
+- 한 일: 사용자 요청으로 예약 작업 `MosimDuo-FacilityCollect`를 '사용 안 함'으로 바꿈(삭제 아님). 이날부터 기관 자료 자동 갱신·커밋·푸시·Vercel 재배포가 멈춤. `run-daily.cmd`와 작업 설정은 그대로 둠. 끈 시점에 그날 09:00 실행분이 아직 돌고 있었음(끝까지 두었음).
+- 남은 일: 다시 쓰려면 PowerShell `Enable-ScheduledTask -TaskName "MosimDuo-FacilityCollect"`. 켠 뒤 며칠은 14일 넘은 상세가 몰려 하루 9,000곳씩 따라잡음. 다시 켜면 `~/.claude/CLAUDE.md`의 '꺼 둔 자동 작업' 항목도 지운다.
+
 ## 2026-11-06 기관 자료 2주 갱신
 
 - 전국 첫 수집 완료(30,465곳, 남은 기관 0) 뒤 예약 작업이 스스로 삭제돼, 사용자 결정으로 2주 주기 갱신으로 바꿈. `MosimDuo-FacilityCollect` 재등록(매일 09:00, 꺼져 있었으면 켜질 때 실행). `run-daily.cmd`: `list`(새·폐업 기관) → `detail --days 14` → 좌표 → build → 바뀌었을 때만 커밋·푸시. 자기 삭제 제거.
